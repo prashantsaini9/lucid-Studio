@@ -37,7 +37,7 @@ export function Navbar({ onOpenUpload, onOpenShortcuts, totalIcons }: NavbarProp
         <div className="flex items-center gap-2 sm:gap-3">
           <div className="hidden items-center gap-1.5 rounded-full border border-zinc-800 bg-zinc-950 px-3 py-1 text-xs text-zinc-400 md:flex">
             <Sparkles className="h-3.5 w-3.5 text-zinc-300" />
-            <span>{totalIcons.toLocaleString()} Icons Ready</span>
+            <span>{totalIcons.toLocaleString("en-US")} Icons Ready</span>
           </div>
 
           <button

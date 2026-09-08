@@ -14,7 +14,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark scroll-smooth">
+    <html lang="en" className="dark scroll-smooth" suppressHydrationWarning>
       <body suppressHydrationWarning className="min-h-screen bg-black text-zinc-100 antialiased selection:bg-white selection:text-black">
         {children}
       </body>

@@ -10,9 +10,11 @@ import {
   Sliders, 
   Palette, 
   Maximize2,
-  FileCode
+  FileCode,
+  Code2
 } from "lucide-react";
 import { IconMeta } from "@/lib/icons-catalog";
+import { ApiLinkModal } from "@/components/ApiLinkModal";
 
 interface InspectorPanelProps {
   selectedIcon: IconMeta | null;
@@ -59,6 +61,7 @@ export function InspectorPanel({
   isGenerating,
 }: InspectorPanelProps) {
   const [copied, setCopied] = useState(false);
+  const [isApiModalOpen, setIsApiModalOpen] = useState(false);
 
   if (!selectedIcon) {
     return (
@@ -327,7 +330,27 @@ export function InspectorPanel({
             )}
           </button>
         </div>
+
+        {/* API & C++ Embed Links Button */}
+        <button
+          onClick={() => setIsApiModalOpen(true)}
+          className="flex h-9 w-full items-center justify-center gap-1.5 rounded-lg border border-cyan-500/30 bg-cyan-950/20 text-xs font-medium text-cyan-300 transition-all hover:border-cyan-500/60 hover:bg-cyan-900/30 hover:text-cyan-200"
+        >
+          <Code2 className="h-3.5 w-3.5 text-cyan-400" />
+          <span>API & Embed Links (C++, Web, CDN)</span>
+        </button>
       </div>
+
+      {/* API Link & C++ Integration Modal */}
+      {selectedIcon && (
+        <ApiLinkModal
+          isOpen={isApiModalOpen}
+          onClose={() => setIsApiModalOpen(false)}
+          icon={selectedIcon}
+          strokeColor={strokeColor}
+          strokeWidth={strokeWidth}
+        />
+      )}
     </aside>
   );
 }

@@ -31,6 +31,8 @@ import { ToastContainer, ToastMessage } from "@/components/Toast";
 const ITEMS_PER_PAGE = 96;
 
 export default function StudioPage() {
+  const [mounted, setMounted] = useState(false);
+
   // Catalog and custom icons
   const [catalog, setCatalog] = useState<IconMeta[]>(ICONS_CATALOG);
   const [searchQuery, setSearchQuery] = useState("");
@@ -38,7 +40,7 @@ export default function StudioPage() {
   const [currentPage, setCurrentPage] = useState(1);
 
   // Inspector & Customization State
-  const [activeIcon, setActiveIcon] = useState<IconMeta | null>(null);
+  const [activeIcon, setActiveIcon] = useState<IconMeta | null>(ICONS_CATALOG[0] || null);
   const [selectedIconNames, setSelectedIconNames] = useState<Set<string>>(new Set());
   const [strokeColor, setStrokeColor] = useState("#ffffff");
   const [strokeWidth, setStrokeWidth] = useState(2);
@@ -55,12 +57,9 @@ export default function StudioPage() {
 
   const searchInputRef = useRef<HTMLInputElement>(null);
 
-  // Initialize active icon with first item
   useEffect(() => {
-    if (!activeIcon && catalog.length > 0) {
-      setActiveIcon(catalog[0]);
-    }
-  }, [catalog, activeIcon]);
+    setMounted(true);
+  }, []);
 
   // Toast Helper
   const showToast = (text: string, type: "success" | "error" = "success") => {
@@ -267,6 +266,19 @@ export default function StudioPage() {
     setActiveIcon(newIcons[0]);
     showToast(`Imported ${newIcons.length} custom SVG icon(s)!`);
   };
+
+  if (!mounted) {
+    return (
+      <div className="min-h-screen bg-black text-zinc-100 flex flex-col items-center justify-center">
+        <div className="flex flex-col items-center gap-3">
+          <div className="h-10 w-10 rounded-2xl bg-zinc-900 border border-zinc-800 flex items-center justify-center animate-pulse">
+            <span className="h-2.5 w-2.5 rounded-full bg-zinc-500 animate-ping" />
+          </div>
+          <p className="text-xs text-zinc-500 font-medium tracking-wide">Loading Lucid Studio...</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-black text-zinc-100 flex flex-col">
