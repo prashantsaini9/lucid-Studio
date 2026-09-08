@@ -31,19 +31,22 @@ export function ApiLinkModal({
   strokeWidth,
   size = 48,
 }: ApiLinkModalProps) {
-  const [apiBaseUrl, setApiBaseUrl] = useState(
-    process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"
-  );
+  const [apiBaseUrl, setApiBaseUrl] = useState("");
+  const [showEndpointSettings, setShowEndpointSettings] = useState(false);
   const [activeTab, setActiveTab] = useState<"cdn" | "cpp" | "web">("cdn");
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [connectionStatus, setConnectionStatus] = useState<"checking" | "online" | "offline">("checking");
   const [latency, setLatency] = useState<number | null>(null);
 
-  // Load saved API base URL from localStorage if set
+  // Load saved API base URL or default to current domain (Reverse Proxy masks Render)
   useEffect(() => {
     if (typeof window !== "undefined") {
       const saved = localStorage.getItem("lucid_api_base_url");
-      if (saved) setApiBaseUrl(saved);
+      if (saved) {
+        setApiBaseUrl(saved);
+      } else {
+        setApiBaseUrl(window.location.origin);
+      }
     }
   }, []);
 
@@ -187,54 +190,76 @@ std::string Stream${icon.name}ToRAM() {
           </button>
         </div>
 
-        {/* API Host Configuration */}
-        <div className="pt-4 pb-2">
-          <div className="flex items-center justify-between text-xs text-zinc-400 mb-1.5">
-            <span className="flex items-center gap-1.5 font-medium text-zinc-300">
-              <Globe className="h-3.5 w-3.5 text-cyan-400" />
-              API Host / Base URL
-            </span>
-            <span className="text-[11px] text-zinc-500">
-              Set to your Render URL after deployment
-            </span>
-          </div>
-          <div className="flex gap-2">
-            <input
-              type="text"
-              value={apiBaseUrl}
-              onChange={(e) => handleBaseUrlChange(e.target.value)}
-              placeholder="http://localhost:5000 or https://your-api.onrender.com"
-              className="flex-1 rounded-lg border border-zinc-800 bg-zinc-900/80 px-3 py-1.5 text-xs font-mono text-white placeholder-zinc-600 focus:border-cyan-500 focus:outline-none"
-            />
+        {/* CDN Status Bar & Optional Custom Server Settings */}
+        <div className="pt-3 pb-1">
+          <div className="flex items-center justify-between px-3 py-2 rounded-xl border border-zinc-850 bg-zinc-900/60 text-xs">
+            <div className="flex items-center gap-2">
+              {connectionStatus === "online" && (
+                <>
+                  <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+                  <span className="font-mono text-emerald-400 font-medium text-[11px]">
+                    Edge CDN Active {latency ? `(${latency}ms)` : ""}
+                  </span>
+                </>
+              )}
+              {connectionStatus === "checking" && (
+                <>
+                  <span className="h-2 w-2 rounded-full bg-amber-400 animate-ping" />
+                  <span className="font-mono text-amber-400 text-[11px]">Connecting to Edge CDN...</span>
+                </>
+              )}
+              {connectionStatus === "offline" && (
+                <>
+                  <span className="h-2 w-2 rounded-full bg-rose-400" />
+                  <span className="font-mono text-rose-400 text-[11px]">CDN Offline</span>
+                </>
+              )}
+              <span className="text-zinc-500 font-mono text-[11px] hidden sm:inline truncate max-w-[200px]">
+                • {apiBaseUrl ? apiBaseUrl.replace(/^https?:\/\//, "") : "Direct"}
+              </span>
+            </div>
+
             <button
-              onClick={() => handleBaseUrlChange("http://localhost:5000")}
-              className="rounded-lg border border-zinc-800 bg-zinc-900 px-2.5 py-1.5 text-[11px] text-zinc-400 hover:text-white transition-colors"
+              onClick={() => setShowEndpointSettings(!showEndpointSettings)}
+              className="flex items-center gap-1.5 text-[11px] text-zinc-400 hover:text-white transition-colors"
             >
-              Reset Local
+              <Settings2 className="h-3.5 w-3.5" />
+              <span>{showEndpointSettings ? "Hide Settings" : "Custom Server"}</span>
             </button>
           </div>
-          {/* Live Status Indicator */}
-          <div className="mt-1.5 flex items-center justify-between text-[11px]">
-            {connectionStatus === "online" && (
-              <span className="flex items-center gap-1.5 text-emerald-400 font-medium font-mono">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                Live API Online ({latency}ms)
-              </span>
-            )}
-            {connectionStatus === "checking" && (
-              <span className="flex items-center gap-1.5 text-amber-400 font-medium font-mono">
-                <span className="h-1.5 w-1.5 rounded-full bg-amber-400 animate-ping" />
-                Connecting / Checking API...
-              </span>
-            )}
-            {connectionStatus === "offline" && (
-              <span className="flex items-center gap-1.5 text-rose-400 font-medium font-mono">
-                <span className="h-1.5 w-1.5 rounded-full bg-rose-400" />
-                API Unreachable (Check URL or Server)
-              </span>
-            )}
-            <span className="text-zinc-500 font-mono text-[10px]">Auto-saved to browser</span>
-          </div>
+
+          {/* Collapsible Advanced Settings (Hidden by default) */}
+          {showEndpointSettings && (
+            <div className="mt-2.5 p-3 rounded-xl border border-zinc-800 bg-zinc-900/90 space-y-2 animate-in fade-in duration-150">
+              <div className="flex items-center justify-between text-[11px] text-zinc-400">
+                <span className="flex items-center gap-1.5 font-medium text-zinc-300">
+                  <Globe className="h-3.5 w-3.5 text-cyan-400" />
+                  Custom Endpoint Override
+                </span>
+                <span className="text-[10px] text-zinc-500">
+                  Optional (Leave default to use masked Edge CDN)
+                </span>
+              </div>
+              <div className="flex gap-2">
+                <input
+                  type="text"
+                  value={apiBaseUrl}
+                  onChange={(e) => handleBaseUrlChange(e.target.value)}
+                  placeholder="https://your-domain.com or https://your-api.onrender.com"
+                  className="flex-1 rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-1.5 text-xs font-mono text-white placeholder-zinc-600 focus:border-cyan-500 focus:outline-none"
+                />
+                <button
+                  onClick={() => {
+                    const defaultOrigin = typeof window !== "undefined" ? window.location.origin : "";
+                    handleBaseUrlChange(defaultOrigin);
+                  }}
+                  className="rounded-lg border border-zinc-800 bg-zinc-900 px-2.5 py-1.5 text-[11px] text-zinc-400 hover:text-white transition-colors"
+                >
+                  Reset Default
+                </button>
+              </div>
+            </div>
+          )}
         </div>
 
         {/* Tabs */}
