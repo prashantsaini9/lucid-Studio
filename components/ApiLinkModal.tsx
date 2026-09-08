@@ -219,17 +219,18 @@ std::string Stream${icon.name}ToRAM() {
               </span>
             </div>
 
-            <button
+            {/* Custom Server Toggle Button (Commented out) */}
+            {/* <button
               onClick={() => setShowEndpointSettings(!showEndpointSettings)}
               className="flex items-center gap-1.5 text-[11px] text-zinc-400 hover:text-white transition-colors"
             >
               <Settings2 className="h-3.5 w-3.5" />
               <span>{showEndpointSettings ? "Hide Settings" : "Custom Server"}</span>
-            </button>
+            </button> */}
           </div>
 
-          {/* Collapsible Advanced Settings (Hidden by default) */}
-          {showEndpointSettings && (
+          {/* Collapsible Advanced Settings / Custom Endpoint Override (Commented out) */}
+          {/* {showEndpointSettings && (
             <div className="mt-2.5 p-3 rounded-xl border border-zinc-800 bg-zinc-900/90 space-y-2 animate-in fade-in duration-150">
               <div className="flex items-center justify-between text-[11px] text-zinc-400">
                 <span className="flex items-center gap-1.5 font-medium text-zinc-300">
@@ -259,7 +260,7 @@ std::string Stream${icon.name}ToRAM() {
                 </button>
               </div>
             </div>
-          )}
+          )} */}
         </div>
 
         {/* Tabs */}
