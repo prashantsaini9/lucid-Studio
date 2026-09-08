@@ -167,7 +167,7 @@ export async function generateIcoFromSvg(
   }
 
   const icoBytes = buildWindowsIco(frames);
-  return new Blob([icoBytes.buffer], { type: "image/x-icon" });
+  return new Blob([icoBytes.buffer as ArrayBuffer], { type: "image/x-icon" });
 }
 
 /**
