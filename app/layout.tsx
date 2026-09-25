@@ -42,6 +42,9 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
+  verification: {
+    google: "b433b47caa563e3e",
+  },
   category: "technology",
   other: {
     "ai-content-declaration": "This website contains original, human-written content about Lucide icons, SVG-to-ICO conversion, and web development tools."
