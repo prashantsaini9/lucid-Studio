@@ -40,3 +40,183 @@ body {
   background-size: 16px 16px;
   background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
 }
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   Side Ads — Professional sticky gutter ads
+   Only visible on wide screens (≥1400px)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+/* Hide by default on smaller screens */
+.ad-slot {
+  display: none;
+}
+
+/* Show only on large screens where there's gutter space */
+@media (min-width: 1400px) {
+  .ad-slot {
+    display: block;
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 40;
+    width: 160px;
+    animation: adSlotFadeIn 0.8s ease-out both;
+  }
+
+  .ad-slot--left {
+    left: calc((100vw - 1280px) / 2 / 2 - 80px);
+    animation-delay: 0.3s;
+  }
+
+  .ad-slot--right {
+    right: calc((100vw - 1280px) / 2 / 2 - 80px);
+    animation-delay: 0.5s;
+  }
+}
+
+/* Even wider screens — more breathing room */
+@media (min-width: 1600px) {
+  .ad-slot--left {
+    left: calc((100vw - 1280px) / 2 / 2 - 80px);
+  }
+  .ad-slot--right {
+    right: calc((100vw - 1280px) / 2 / 2 - 80px);
+  }
+}
+
+/* Ultra-wide centering */
+@media (min-width: 1800px) {
+  .ad-slot--left {
+    left: calc((100vw - 1280px) / 2 / 2 - 80px);
+  }
+  .ad-slot--right {
+    right: calc((100vw - 1280px) / 2 / 2 - 80px);
+  }
+}
+
+/* Inner container — glassmorphism card */
+.ad-slot__inner {
+  position: relative;
+  width: 160px;
+  height: 600px;
+  border-radius: 14px;
+  border: 1px solid rgba(63, 63, 70, 0.4);
+  background: linear-gradient(
+    180deg,
+    rgba(24, 24, 27, 0.85) 0%,
+    rgba(9, 9, 11, 0.95) 100%
+  );
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.ad-slot__inner:hover {
+  border-color: rgba(63, 63, 70, 0.7);
+  box-shadow: 0 0 24px rgba(255, 255, 255, 0.03);
+}
+
+/* "Ad" transparency label */
+.ad-slot__label {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(161, 161, 170, 0.45);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Placeholder state — remove when you add real ads */
+.ad-slot__placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  gap: 12px;
+  padding: 20px;
+}
+
+.ad-slot__placeholder-icon {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: rgba(39, 39, 42, 0.5);
+  border: 1px solid rgba(63, 63, 70, 0.3);
+  color: rgba(161, 161, 170, 0.35);
+}
+
+.ad-slot__placeholder-size {
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(161, 161, 170, 0.3);
+  letter-spacing: 0.02em;
+}
+
+.ad-slot__placeholder-text {
+  font-size: 10px;
+  font-weight: 500;
+  color: rgba(161, 161, 170, 0.2);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+/* Fade-in animation */
+@keyframes adSlotFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-50%) translateX(var(--ad-slide-dir, 0));
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0);
+  }
+}
+
+.ad-slot--left {
+  --ad-slide-dir: -20px;
+}
+
+.ad-slot--right {
+  --ad-slide-dir: 20px;
+}
+
+/* Top gradient accent line on ad cards */
+.ad-slot__inner::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(161, 161, 170, 0.15),
+    transparent
+  );
+}
+
+/* Bottom subtle glow */
+.ad-slot__inner::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 20%;
+  right: 20%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(161, 161, 170, 0.08),
+    transparent
+  );
+}

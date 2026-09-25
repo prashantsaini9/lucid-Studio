@@ -499,7 +499,7 @@ std::string Stream${icon.name}ToRAM() {
                 </pre>
               </div>
 
-              {/* HTML <img> */}
+              {/* HTML image snippet */}
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between text-zinc-200 font-medium">
                   <span>HTML &lt;img&gt; Tag (Zero JS CDN)</span>

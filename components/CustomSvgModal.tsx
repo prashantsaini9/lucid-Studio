@@ -27,14 +27,23 @@ export function CustomSvgModal({ isOpen, onClose, onAddCustomIcons }: CustomSvgM
     const promises: Promise<void>[] = [];
 
     Array.from(files).forEach((file) => {
-      if (!file.name.toLowerCase().endsWith(".svg")) return;
+      const ext = file.name.split('.').pop()?.toLowerCase() || '';
+      const isSvg = ext === 'svg';
+      const isRaster = ['png', 'jpg', 'jpeg', 'webp', 'ico'].includes(ext);
+
+      if (!isSvg && !isRaster) return;
 
       const p = new Promise<void>((resolve) => {
         const reader = new FileReader();
         reader.onload = (e) => {
-          const content = e.target?.result as string;
+          let content = e.target?.result as string;
+          
+          if (isRaster && content) {
+            content = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256"><image href="${content}" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" /></svg>`;
+          }
+
           if (content && content.includes("<svg")) {
-            const rawName = file.name.replace(/\.svg$/i, "").replace(/[^a-zA-Z0-9_-]/g, " ");
+            const rawName = file.name.replace(/\.(svg|png|jpg|jpeg|webp|ico)$/i, "").replace(/[^a-zA-Z0-9_-]/g, " ");
             const formatted = rawName
               .split(/[-_\s]+/)
               .filter(Boolean)
@@ -46,14 +55,19 @@ export function CustomSvgModal({ isOpen, onClose, onAddCustomIcons }: CustomSvgM
               label: rawName.trim() || "Custom Icon",
               kebab: rawName.trim().toLowerCase().replace(/\s+/g, "-"),
               category: "Custom Uploads",
-              tags: ["custom", "imported", rawName.toLowerCase()],
+              tags: ["custom", "imported", rawName.toLowerCase(), ext],
               isCustom: true,
               customSvg: content,
             });
           }
           resolve();
         };
-        reader.readAsText(file);
+
+        if (isSvg) {
+          reader.readAsText(file);
+        } else {
+          reader.readAsDataURL(file);
+        }
       });
       promises.push(p);
     });
@@ -67,7 +81,7 @@ export function CustomSvgModal({ isOpen, onClose, onAddCustomIcons }: CustomSvgM
           setSuccessCount(null);
         }, 1200);
       } else {
-        setError("No valid SVG files found. Please ensure files contain <svg> markup.");
+        setError("No valid SVG or image files found.");
       }
     });
   };
@@ -83,8 +97,8 @@ export function CustomSvgModal({ isOpen, onClose, onAddCustomIcons }: CustomSvgM
       <div className="w-full max-w-lg rounded-2xl border border-zinc-800 bg-zinc-950 p-6 shadow-2xl">
         <div className="flex items-center justify-between pb-4 border-b border-zinc-800">
           <div>
-            <h3 className="text-base font-semibold text-white">Import Custom SVGs</h3>
-            <p className="text-xs text-zinc-400">Add local SVG files to convert to multi-resolution Windows ICOs</p>
+            <h3 className="text-base font-semibold text-white">Import Custom Icons</h3>
+            <p className="text-xs text-zinc-400">Add local SVG, PNG, WebP or JPG files to convert and customize.</p>
           </div>
           <button
             onClick={onClose}
@@ -112,7 +126,7 @@ export function CustomSvgModal({ isOpen, onClose, onAddCustomIcons }: CustomSvgM
             ref={fileInputRef}
             type="file"
             multiple
-            accept=".svg"
+            accept=".svg,.png,.jpg,.jpeg,.webp,.ico"
             className="hidden"
             onChange={(e) => processFiles(e.target.files)}
           />
@@ -121,10 +135,11 @@ export function CustomSvgModal({ isOpen, onClose, onAddCustomIcons }: CustomSvgM
             <UploadCloud className="h-6 w-6" />
           </div>
           <p className="text-sm font-medium text-white">
-            Click to browse or drag & drop SVG files
+            Click to browse or drag & drop SVG / Image files
           </p>
           <p className="mt-1 text-xs text-zinc-500">
-            Supports multiple .svg files at once • Instant client-side parsing
+            Supports multiple SVG, PNG, JPG, WebP, ICO files at once
+
           </p>
         </div>
 

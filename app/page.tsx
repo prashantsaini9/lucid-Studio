@@ -27,6 +27,10 @@ import { CustomSvgModal } from "@/components/CustomSvgModal";
 import { ShortcutsModal } from "@/components/ShortcutsModal";
 import { BatchBar } from "@/components/BatchBar";
 import { ToastContainer, ToastMessage } from "@/components/Toast";
+import { SideAds } from "@/components/SideAds";
+import { Footer } from "@/components/Footer";
+import { FAQSchema, HowToSchema } from "@/components/JsonLdSchema";
+import { FAQSection } from "@/components/FAQSection";
 
 const ITEMS_PER_PAGE = 96;
 
@@ -285,6 +289,9 @@ export default function StudioPage() {
       {/* Toast Notifications */}
       <ToastContainer toasts={toasts} />
 
+      {/* Side Ad Banners — only visible on wide screens */}
+      <SideAds />
+
       {/* Top Navigation */}
       <Navbar
         onOpenUpload={() => setIsUploadOpen(true)}
@@ -535,6 +542,59 @@ export default function StudioPage() {
         isOpen={isShortcutsOpen}
         onClose={() => setIsShortcutsOpen(false)}
       />
+
+      {/* ── SEO Content Section (crawlable text for Google) ── */}
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+        <div className="prose prose-invert max-w-4xl mb-12">
+          <h2 className="text-2xl font-bold text-white mb-4">
+            The Ultimate Library for Lucid Icons, React Icons, and Free Vector Icons
+          </h2>
+          <p className="text-zinc-400 leading-relaxed mb-4">
+            Whether you are searching for <strong>lucid icons</strong>, high-quality <strong>react icons</strong>, or just clean, beautiful <strong>free icons</strong> for your next web project, LucideForge Studio is the ultimate open-source resource. Featuring a curated collection of over 2,070 meticulously designed <strong>vector icons</strong> (the complete <strong>Lucide icons</strong> catalog), this tool allows developers and designers to instantly search, customize stroke widths, modify colors, and export exactly what they need.
+          </p>
+          <p className="text-zinc-400 leading-relaxed">
+            Stop relying on scattered icon packs. With our built-in <strong>SVG to ICO converter</strong>, you can take any of these premium <strong>lucid react icons</strong> (or upload your own SVG/PNG files) and instantly generate multi-resolution Windows icon files right in your browser. From crafting web interfaces to building native desktop applications, you get the absolute best <strong>open source icons</strong> with zero server uploads and 100% privacy.
+          </p>
+        </div>
+        {/* Schema Markup for FAQs */}
+        <FAQSchema
+          faqs={[
+            { question: "What is LucideForge Studio?", answer: "LucideForge Studio is a free, open-source web application for browsing 2,070+ Lucide icons, customizing stroke colors and widths, and exporting icons as SVG, PNG, or multi-resolution Windows ICO files. All processing happens client-side in your browser — no server upload required." },
+            { question: "How do I convert SVG to ICO?", answer: "Select any icon from the 2,070+ Lucide catalog (or import your own SVG), customize the appearance, choose ICO resolutions (16px to 256px), and click Download .ICO. The entire conversion happens in your browser — free, instant, and private." },
+            { question: "Is LucideForge free?", answer: "Yes, 100% free and open-source. No sign-up, no watermarks, no usage limits. The Lucide icons are MIT-licensed for both personal and commercial use." },
+            { question: "What icon formats can I export?", answer: "LucideForge supports three export formats: SVG (copy raw markup), PNG (any resolution up to 512px), and ICO (multi-resolution Windows icon with selectable sizes from 16px to 256px). You can also batch-export multiple icons as a ZIP file." },
+            { question: "How many icons does LucideForge have?", answer: "LucideForge includes the complete Lucide icon library with over 2,070 icons organized into 8 categories: Interface, Navigation, Media, Dev & System, Communication, Commerce, Symbols, and Custom Uploads. New icons are added with each Lucide library update." },
+            { question: "Does LucideForge upload my files?", answer: "No. All processing — including SVG rendering, ICO generation, and PNG conversion — happens entirely in your browser using client-side JavaScript and the Canvas API. Your icons and custom SVGs are never transmitted to any server." },
+          ]}
+        />
+        <HowToSchema
+          name="How to Convert SVG Icons to Windows ICO with LucideForge"
+          description="Convert any SVG icon to a multi-resolution Windows ICO file using LucideForge Studio — free, instant, and client-side."
+          steps={[
+            { name: "Browse or import an icon", text: "Search the 2,070+ Lucide icon catalog or click Import SVG to upload your own custom SVG file." },
+            { name: "Customize the icon", text: "Adjust stroke color, stroke width, and preview the icon on dark, light, or checkerboard backgrounds." },
+            { name: "Select ICO resolutions", text: "Choose which sizes to embed: 16px, 24px, 32px, 48px, 64px, 128px, or 256px. More sizes = better Windows compatibility." },
+            { name: "Download the ICO file", text: "Click Download .ICO. The file is generated instantly in your browser and saved to your downloads folder." },
+          ]}
+          totalTime="PT2M"
+        />
+
+        {/* FAQ Accordion */}
+        <FAQSection
+          title="Frequently Asked Questions"
+          faqs={[
+            { question: "What is LucideForge Studio?", answer: "LucideForge Studio is a free, open-source web application for browsing 2,070+ lucid icons, customizing stroke colors and widths, and exporting vector icons as SVG, PNG, or multi-resolution Windows ICO files. All processing happens client-side in your browser." },
+            { question: "How do I convert SVG to ICO?", answer: "Select any icon from the 2,070+ lucid react icons catalog (or import your own SVG/PNG), customize the appearance, choose ICO resolutions (16px to 256px), and click Download .ICO. The entire conversion happens in your browser." },
+            { question: "Are these free icons?", answer: "Yes, 100% free icons and open-source. No sign-up, no watermarks, no usage limits. The lucide icons are MIT-licensed for both personal and commercial use." },
+            { question: "What icon formats can I export?", answer: "LucideForge supports three export formats: SVG (copy raw markup), PNG (any resolution up to 512px), and ICO (multi-resolution Windows icon with selectable sizes from 16px to 256px). You can also batch-export multiple react icons as a ZIP file." },
+            { question: "How many icons does LucideForge have?", answer: "LucideForge includes the complete lucid icons library with over 2,070 vector icons organized into 8 categories: Interface, Navigation, Media, Dev & System, Communication, Commerce, Symbols, and Custom Uploads." },
+            { question: "Does LucideForge upload my files?", answer: "No. All processing happens entirely in your browser using client-side JavaScript. Your custom vector icons are never transmitted to any server." },
+          ]}
+        />
+      </section>
+
+      {/* SEO Footer with internal links */}
+      <Footer />
     </div>
   );
 }

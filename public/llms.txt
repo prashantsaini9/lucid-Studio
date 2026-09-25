@@ -1,0 +1,43 @@
+# LucideForge Studio
+
+> Free, open-source icon studio with 2,070+ Lucide icons. Browse, customize, and export as SVG, PNG, or multi-resolution Windows ICO — entirely client-side.
+
+## What is LucideForge Studio?
+
+LucideForge Studio is a professional web application for working with the Lucide open-source icon library. It allows developers and designers to:
+
+- Browse and search 2,070+ icons organized in 8 categories
+- Customize stroke color, width, and preview backgrounds in real-time
+- Generate multi-resolution Windows ICO files (16px to 256px) for desktop applications
+- Export icons as high-resolution PNG images
+- Copy raw SVG markup for direct use in code
+- Import and convert custom SVG files
+- Batch export selected icons as ZIP archives
+- Use a free CDN API to embed icons via HTML or JavaScript
+
+All processing happens 100% client-side — icons are never uploaded to any server.
+
+## Key Features
+
+- 2,070+ Lucide SVG icons, fully searchable
+- Multi-resolution ICO generation (16, 24, 32, 48, 64, 128, 256px)
+- Real-time icon customization (color, stroke width)
+- SVG, PNG, ICO export formats
+- Batch export as ZIP
+- Custom SVG import
+- Free CDN API
+- MIT Licensed — free for commercial use
+- No sign-up required
+
+## Technology
+
+Built with Next.js 16, React 19, TypeScript, and Tailwind CSS. Client-side SVG-to-ICO conversion uses the Canvas API with a custom binary ICO encoder.
+
+## Links
+
+- Studio: /
+- Icon Browser: /
+- SVG to ICO Converter: /tools/svg-to-ico
+- Blog: /blog
+- About: /about
+- Sitemap: /sitemap.xml
